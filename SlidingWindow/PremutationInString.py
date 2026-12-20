@@ -1,31 +1,30 @@
 class Solution:
     def checkInclusion(self, s1: str, s2: str) -> bool:
-        t = len(s1)
-        n = len(s2)
+        n = len(s1)
+        t = len(s2)
 
-        if n < t:
-            return False
+        if n > t: return False
 
-        alpha1 = [0] * 26
-        alpha2 = [0] * 26
+        ns = [0] * 26
+        ts = [0] * 26
 
         for i in s1:
-            alpha1[ord(i) - ord("a")] += 1
+            ns[ord(i) - ord('a')] += 1
 
-        for i in range(t):
-            alpha2[ord(s2[i]) - ord("a")] += 1
 
-        if alpha1 == alpha2:
-            return True
+        l = 0
+        r = n
+        for i in range(l, r):
+            ts[ord(s2[i]) - ord('a')] += 1
 
-        for r in range(t, n):
-            outgoing = ord(s2[r - t]) - ord("a")
-            incoming = ord(s2[r]) - ord("a")
 
-            alpha2[outgoing] -= 1
-            alpha2[incoming] += 1
+        if ns == ts: return True
 
-            if alpha1 == alpha2:
-                return True
+        while r < t:
+            ts[ord(s2[l]) - ord('a')] -= 1
+            ts[ord(s2[r]) - ord('a')] += 1
+            l += 1
+            r += 1
+            if ns == ts: return True
 
         return False
