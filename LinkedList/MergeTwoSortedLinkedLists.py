@@ -8,7 +8,7 @@ class Solution:
     def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:
         tmp = ListNode()
         prev = tmp
-        while list1 is not None and list2 is not None:
+        while list1 and list2:
             if list1.val <= list2.val:
                 prev.next = list1
                 list1 = list1.next
